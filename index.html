@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ระบบข้อมูลสถานศึกษา - School Information System (Gold Edition)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Sarabun', sans-serif;
+            scroll-behavior: smooth;
+        }
+        .page-section {
+            display: none;
+            min-height: 80vh;
+        }
+        .page-section.active {
+            display: block;
+        }
+        .nav-link.active {
+            border-bottom: 2px solid #D4AF37; /* Gold color */
+            color: #D4AF37;
+        }
+        /* Gold Gradient Overlay */
+        .gold-gradient {
+            background: linear-gradient(135deg, #BF953F, #FCF6BA, #B38728, #FBF5B7, #AA771C);
+        }
+        /* Modal Animation */
+        .modal-enter {
+            animation: fadeIn 0.3s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+    </style>
+</head>
+<body class="bg-stone-50 text-stone-800">
+
+    <!-- ส่วนหัวของเว็บเพจ (Header & Navigation) -->
+    <header class="bg-[#1a1a1a] text-white sticky top-0 z-50 shadow-2xl border-b-2 border-[#AA771C]">
+        <div class="container mx-auto px-4 py-4 flex flex-col md:flex-row justify-between items-center">
+            <div class="flex items-center space-x-3 mb-4 md:mb-0">
+                <div class="w-12 h-12 bg-gradient-to-tr from-[#BF953F] to-[#FCF6BA] rounded-full flex items-center justify-center shadow-lg">
+                    <span class="text-stone-900 font-bold text-xl">สศ</span>
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold leading-tight bg-clip-text text-transparent bg-gradient-to-r from-[#BF953F] via-[#FCF6BA] to-[#AA771C]">วิทยาลัยเทคโนโลยีการศึกษา</h1>
+                    <p class="text-xs text-stone-400">Education Technology College</p>
+                </div>
+            </div>
+            
+            <nav class="flex flex-wrap justify-center gap-4 text-sm md:text-base">
+                <a href="#" onclick="showPage('home')" class="nav-link active px-2 py-1 transition hover:text-[#D4AF37]" id="link-home">หน้าหลัก</a>
+                <a href="#" onclick="showPage('executives')" class="nav-link px-2 py-1 transition hover:text-[#D4AF37]" id="link-executives">ผู้บริหาร</a>
+                <a href="#" onclick="showPage('staff')" class="nav-link px-2 py-1 transition hover:text-[#D4AF37]" id="link-staff">บุคลากร</a>
+                <a href="#" onclick="showPage('students')" class="nav-link px-2 py-1 transition hover:text-[#D4AF37]" id="link-students">นักเรียน/นักศึกษา</a>
+                <a href="#" onclick="showPage('courses')" class="nav-link px-2 py-1 transition hover:text-[#D4AF37]" id="link-courses">สาขาวิชา</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ส่วนเนื้อหา (Main Content Area) -->
+    <main class="container mx-auto px-4 py-8">
+        
+        <!-- 1. หน้าหลัก (Home) -->
+        <section id="home" class="page-section active">
+            <div class="bg-white rounded-2xl shadow-xl overflow-hidden border border-stone-200">
+                <!-- ส่วน Hero พร้อมรูปภาพประกอบ -->
+                <div class="relative h-[300px] md:h-[550px] bg-stone-900 overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1541339907198-e08756ebafe3?auto=format&fit=crop&w=1200&q=80" alt="บรรยากาศวิทยาลัย" class="w-full h-full object-cover opacity-50">
+                    <div class="absolute inset-0 flex items-center justify-center bg-black/30">
+                        <div class="text-center text-white px-6">
+                            <span class="bg-[#AA771C] text-xs md:text-sm font-bold px-4 py-1.5 rounded-full uppercase tracking-[0.2em] mb-4 inline-block shadow-lg">Excellent Standard</span>
+                            <h2 class="text-3xl md:text-6xl font-extrabold mb-4 drop-shadow-2xl">ก้าวสู่อนาคตที่เหนือกว่า</h2>
+                            <p class="text-base md:text-xl font-light max-w-2xl mx-auto drop-shadow-md text-stone-200">สถาบันการศึกษาชั้นนำที่มุ่งเน้นความเป็นเลิศทางทักษะวิชาชีพและจริยธรรม</p>
+                            <div class="mt-8 flex flex-wrap justify-center gap-4">
+                                <button onclick="showPage('courses')" class="bg-gradient-to-r from-[#BF953F] to-[#AA771C] text-white font-bold px-10 py-3.5 rounded-full hover:shadow-[0_0_20px_rgba(191,149,63,0.5)] transition-all shadow-lg transform hover:-translate-y-1">สาขาวิชาที่เปิดสอน</button>
+                                <button class="bg-transparent border-2 border-[#BF953F] text-[#FCF6BA] font-bold px-10 py-3.5 rounded-full hover:bg-[#BF953F] hover:text-white transition-all transform hover:-translate-y-1">ติดต่อเรา</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ส่วนแกลเลอรี่ภาพกิจกรรม -->
+                <div class="p-10 bg-white">
+                    <div class="flex items-center justify-between mb-10 border-b border-stone-100 pb-4">
+                        <div>
+                            <h3 class="text-2xl font-bold text-stone-800">กิจกรรมและเกียรติประวัติ</h3>
+                            <div class="h-1.5 w-16 bg-[#BF953F] rounded-full mt-2"></div>
+                        </div>
+                        <a href="#" class="text-[#AA771C] hover:text-[#BF953F] text-sm font-bold uppercase tracking-wider transition">View Gallery &rarr;</a>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
+                        <div class="group relative rounded-2xl overflow-hidden h-52 shadow-lg border border-stone-100">
+                            <img src="https://images.unsplash.com/photo-1581092921461-eab62e92c839?auto=format&fit=crop&w=400&q=80" alt="กิจกรรมวิชาการ" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end p-5">
+                                <span class="text-[#FCF6BA] text-sm font-semibold">งานวิชาการระดับชาติ</span>
+                            </div>
+                        </div>
+                        <div class="group relative rounded-2xl overflow-hidden h-52 shadow-lg border border-stone-100">
+                            <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=400&q=80" alt="นักศึกษา" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end p-5">
+                                <span class="text-[#FCF6BA] text-sm font-semibold">สัมมนาทักษะผู้นำ</span>
+                            </div>
+                        </div>
+                        <div class="group relative rounded-2xl overflow-hidden h-52 shadow-lg border border-stone-100">
+                            <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=400&q=80" alt="กิจกรรม" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end p-5">
+                                <span class="text-[#FCF6BA] text-sm font-semibold">พิธีมอบประกาศนียบัตร</span>
+                            </div>
+                        </div>
+                        <div class="group relative rounded-2xl overflow-hidden h-52 shadow-lg border border-stone-100">
+                            <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=400&q=80" alt="แนะแนว" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end p-5">
+                                <span class="text-[#FCF6BA] text-sm font-semibold">นิทรรศการผลงานสร้างสรรค์</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ข่าวประชาสัมพันธ์ -->
+                <div class="p-10 bg-stone-50 border-t border-stone-200">
+                    <h3 class="text-2xl font-bold mb-8 text-stone-800 flex items-center">
+                        <span class="mr-3">🗞️</span> ข่าวสารและประกาศ
+                    </h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <div class="bg-white border-b-4 border-[#BF953F] rounded-xl overflow-hidden hover:shadow-2xl transition-all group">
+                            <div class="h-44 bg-stone-200 overflow-hidden relative">
+                                <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=600&q=80" alt="รับสมัคร" class="w-full h-full object-cover group-hover:scale-105 transition">
+                                <div class="absolute top-3 right-3 bg-[#AA771C] text-white text-[10px] px-2 py-1 rounded font-bold">NEW</div>
+                            </div>
+                            <div class="p-6">
+                                <span class="text-[#AA771C] text-xs font-bold tracking-widest uppercase">Admission</span>
+                                <h4 class="font-bold mb-2 mt-1 group-hover:text-[#AA771C] transition">รับสมัครนักศึกษาใหม่ 2567</h4>
+                                <p class="text-sm text-stone-600 line-clamp-2">ร่วมเป็นส่วนหนึ่งของครอบครัวเทคโนโลยีการศึกษาในรอบโควตาเรียนดี...</p>
+                            </div>
+                        </div>
+                        <div class="bg-white border-b-4 border-[#BF953F] rounded-xl overflow-hidden hover:shadow-2xl transition-all group">
+                            <div class="h-44 bg-stone-200 overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1507413245164-6160d8298b31?auto=format&fit=crop&w=600&q=80" alt="รางวัล" class="w-full h-full object-cover group-hover:scale-105 transition">
+                            </div>
+                            <div class="p-6">
+                                <span class="text-stone-500 text-xs font-bold tracking-widest uppercase">Achievement</span>
+                                <h4 class="font-bold mb-2 mt-1 group-hover:text-[#AA771C] transition">ชนะเลิศนวัตกรรมพลังงานสะอาด</h4>
+                                <p class="text-sm text-stone-600 line-clamp-2">ความสำเร็จครั้งยิ่งใหญ่ของนักศึกษาแผนกช่างไฟฟ้าที่คว้ารางวัลระดับประเทศ...</p>
+                            </div>
+                        </div>
+                        <div class="bg-white border-b-4 border-[#BF953F] rounded-xl overflow-hidden hover:shadow-2xl transition-all group">
+                            <div class="h-44 bg-stone-200 overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1491438590914-bc09fcaaf77a?auto=format&fit=crop&w=600&q=80" alt="กิจกรรม" class="w-full h-full object-cover group-hover:scale-105 transition">
+                            </div>
+                            <div class="p-6">
+                                <span class="text-stone-500 text-xs font-bold tracking-widest uppercase">CSR Project</span>
+                                <h4 class="font-bold mb-2 mt-1 group-hover:text-[#AA771C] transition">โครงการคืนรอยยิ้มสู่ชุมชน</h4>
+                                <p class="text-sm text-stone-600 line-clamp-2">อาสาสมัครนักศึกษาร่วมลงพื้นที่ซ่อมแซมอุปกรณ์ไฟฟ้าให้แก่ประชาชนในพื้นที่ห่างไกล...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. ข้อมูลผู้บริหาร (Executives) -->
+        <section id="executives" class="page-section">
+            <h2 class="text-3xl font-bold text-center mb-12 text-stone-800">คณะผู้บริหารสถาบัน</h2>
+            <div class="flex flex-col items-center">
+                <div class="bg-white p-8 rounded-2xl shadow-xl text-center mb-14 w-full max-w-sm border-t-8 border-[#BF953F] relative transform transition hover:scale-105">
+                    <div class="w-44 h-44 bg-stone-100 rounded-full mx-auto mb-6 border-4 border-[#FCF6BA] shadow-inner overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=400&q=80" class="w-full h-full object-cover" alt="Director">
+                    </div>
+                    <h3 class="text-2xl font-bold text-stone-800">นายสมชาย มุ่งมั่น</h3>
+                    <p class="text-[#AA771C] font-semibold mt-1">ผู้อำนวยการวิทยาลัย</p>
+                    <div class="mt-4 flex justify-center space-x-2">
+                        <div class="h-1 w-8 bg-[#BF953F] rounded-full"></div>
+                        <div class="h-1 w-2 bg-stone-200 rounded-full"></div>
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-10 w-full">
+                    <div class="bg-white p-6 rounded-2xl shadow-lg text-center border-t-4 border-[#D4AF37] hover:shadow-xl transition">
+                        <div class="w-32 h-32 bg-stone-100 rounded-full mx-auto mb-5 overflow-hidden border-2 border-stone-50 shadow">
+                            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80" class="w-full h-full object-cover" alt="Vice Director">
+                        </div>
+                        <h4 class="font-bold text-stone-800">นางสาวใจดี รักเรียน</h4>
+                        <p class="text-sm text-[#AA771C]">รองผู้อำนวยการฝ่ายวิชาการ</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl shadow-lg text-center border-t-4 border-[#D4AF37] hover:shadow-xl transition">
+                        <div class="w-32 h-32 bg-stone-100 rounded-full mx-auto mb-5 overflow-hidden border-2 border-stone-50 shadow">
+                            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=400&q=80" class="w-full h-full object-cover" alt="Vice Director">
+                        </div>
+                        <h4 class="font-bold text-stone-800">นายเก่งกาจ สามารถ</h4>
+                        <p class="text-sm text-[#AA771C]">รองผู้อำนวยการฝ่ายบริหาร</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl shadow-lg text-center border-t-4 border-[#D4AF37] hover:shadow-xl transition">
+                        <div class="w-32 h-32 bg-stone-100 rounded-full mx-auto mb-5 overflow-hidden border-2 border-stone-50 shadow">
+                            <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=400&q=80" class="w-full h-full object-cover" alt="Vice Director">
+                        </div>
+                        <h4 class="font-bold text-stone-800">นางสิริมา สง่างาม</h4>
+                        <p class="text-sm text-[#AA771C]">รองผู้อำนวยการฝ่ายแผนงาน</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. ข้อมูลบุคลากร (Staff) -->
+        <section id="staff" class="page-section">
+            <h2 class="text-3xl font-bold text-center mb-8 text-stone-800">บุคลากรทางการศึกษา</h2>
+            <div class="bg-white rounded-2xl shadow-xl overflow-x-auto border border-stone-100">
+                <table class="min-w-full divide-y divide-stone-200">
+                    <thead class="bg-stone-50">
+                        <tr>
+                            <th class="px-6 py-5 text-left text-xs font-bold text-stone-500 uppercase tracking-widest">ลำดับ</th>
+                            <th class="px-6 py-5 text-left text-xs font-bold text-stone-500 uppercase tracking-widest">ชื่อ-นามสกุล</th>
+                            <th class="px-6 py-5 text-left text-xs font-bold text-stone-500 uppercase tracking-widest">ตำแหน่ง/แผนก</th>
+                            <th class="px-6 py-5 text-left text-xs font-bold text-stone-500 uppercase tracking-widest">อีเมลติดต่อ</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-stone-100">
+                        <tr class="hover:bg-amber-50/30 transition">
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-stone-500">1</td>
+                            <td class="px-6 py-4 whitespace-nowrap font-medium text-stone-800">นายสมหวัง ตั้งใจสอน</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm"><span class="bg-[#FCF6BA] text-[#AA771C] px-3 py-1 rounded-full text-xs font-bold">หัวหน้าแผนกคอมพิวเตอร์</span></td>
+                            <td class="px-6 py-4 whitespace-nowrap text-[#AA771C] text-sm">somwang@school.ac.th</td>
+                        </tr>
+                        <tr class="hover:bg-amber-50/30 transition">
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-stone-500">2</td>
+                            <td class="px-6 py-4 whitespace-nowrap font-medium text-stone-800">นางดวงใจ สอนดี</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm"><span class="bg-stone-100 text-stone-600 px-3 py-1 rounded-full text-xs font-bold">แผนกบริหารธุรกิจ</span></td>
+                            <td class="px-6 py-4 whitespace-nowrap text-[#AA771C] text-sm">duangjai@school.ac.th</td>
+                        </tr>
+                        <tr class="hover:bg-amber-50/30 transition">
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-stone-500">3</td>
+                            <td class="px-6 py-4 whitespace-nowrap font-medium text-stone-800">นายสิทธิชัย รอบรู้</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm"><span class="bg-stone-100 text-stone-600 px-3 py-1 rounded-full text-xs font-bold">แผนกช่างยนต์</span></td>
+                            <td class="px-6 py-4 whitespace-nowrap text-[#AA771C] text-sm">sitthichai@school.ac.th</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 4. ข้อมูลนักเรียน/นักศึกษา (Students) -->
+        <section id="students" class="page-section">
+            <h2 class="text-3xl font-bold text-center mb-10 text-stone-800">ข้อมูลนักเรียน นักศึกษา</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6 mb-10">
+                <div class="bg-gradient-to-br from-stone-800 to-stone-900 text-white p-8 rounded-2xl text-center shadow-xl transform transition hover:-translate-y-2">
+                    <div class="text-4xl font-extrabold text-[#FCF6BA]">1,250</div>
+                    <div class="text-xs uppercase tracking-widest mt-2 opacity-70">Total Students</div>
+                </div>
+                <div class="bg-white border-b-4 border-[#BF953F] p-8 rounded-2xl text-center shadow-lg">
+                    <div class="text-4xl font-extrabold text-stone-800">600</div>
+                    <div class="text-xs uppercase tracking-widest mt-2 text-stone-400 font-bold">Male</div>
+                </div>
+                <div class="bg-white border-b-4 border-[#BF953F] p-8 rounded-2xl text-center shadow-lg">
+                    <div class="text-4xl font-extrabold text-stone-800">650</div>
+                    <div class="text-xs uppercase tracking-widest mt-2 text-stone-400 font-bold">Female</div>
+                </div>
+                <div class="bg-gradient-to-r from-[#BF953F] to-[#AA771C] text-white p-8 rounded-2xl text-center shadow-xl transform transition hover:-translate-y-2">
+                    <div class="text-4xl font-extrabold">98%</div>
+                    <div class="text-xs uppercase tracking-widest mt-2 opacity-90">Graduation Rate</div>
+                </div>
+            </div>
+            
+            <div class="bg-white p-10 rounded-2xl shadow-xl border border-stone-100">
+                <h3 class="text-xl font-bold mb-6 text-stone-800 flex items-center">
+                    <span class="w-2 h-6 bg-[#BF953F] rounded-full mr-3"></span>สถิติจำนวนนักศึกษาแยกตามระดับชั้น
+                </h3>
+                <div class="space-y-6">
+                    <div>
+                        <div class="flex justify-between mb-2">
+                            <span class="font-semibold text-stone-700">หลักสูตรประกาศนียบัตรวิชาชีพ (ปวช. 1 - 3)</span>
+                            <span class="text-[#AA771C] font-bold">750 คน</span>
+                        </div>
+                        <div class="w-full bg-stone-100 rounded-full h-3">
+                            <div class="bg-gradient-to-r from-[#BF953F] to-[#AA771C] h-3 rounded-full shadow-sm" style="width: 60%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between mb-2">
+                            <span class="font-semibold text-stone-700">หลักสูตรประกาศนียบัตรวิชาชีพชั้นสูง (ปวส. 1 - 2)</span>
+                            <span class="text-[#AA771C] font-bold">500 คน</span>
+                        </div>
+                        <div class="w-full bg-stone-100 rounded-full h-3">
+                            <div class="bg-[#AA771C] h-3 rounded-full shadow-sm" style="width: 40%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. ข้อมูลสาขาวิชา (Courses) -->
+        <section id="courses" class="page-section">
+            <h2 class="text-3xl font-bold text-center mb-12 text-stone-800">สาขาวิชาที่เปิดสอน</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10">
+                <!-- สาขา 1 -->
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden border border-stone-100 hover:shadow-2xl transition duration-500 transform hover:-translate-y-3">
+                    <div class="h-48 bg-stone-900 flex items-center justify-center relative">
+                        <div class="absolute inset-0 gold-gradient opacity-10"></div>
+                        <svg class="w-24 h-24 text-[#BF953F]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                        </svg>
+                    </div>
+                    <div class="p-8 text-center">
+                        <h3 class="text-xl font-bold mb-3 text-stone-800">เทคโนโลยีสารสนเทศ</h3>
+                        <p class="text-sm text-stone-500 mb-6 h-12">พัฒนาทักษะโปรแกรมเมอร์และระบบเครือข่าย เพื่อเป็นมืออาชีพในยุคดิจิทัล</p>
+                        <button onclick="openCourseDetail('it')" class="w-full border-2 border-[#BF953F] text-[#AA771C] font-bold py-2.5 rounded-xl hover:bg-[#BF953F] hover:text-white transition-all">ดูรายละเอียด</button>
+                    </div>
+                </div>
+                <!-- สาขา 2 -->
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden border border-stone-100 hover:shadow-2xl transition duration-500 transform hover:-translate-y-3">
+                    <div class="h-48 bg-stone-900 flex items-center justify-center relative">
+                        <div class="absolute inset-0 gold-gradient opacity-10"></div>
+                        <svg class="w-24 h-24 text-[#BF953F]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+                        </svg>
+                    </div>
+                    <div class="p-8 text-center">
+                        <h3 class="text-xl font-bold mb-3 text-stone-800">การบัญชี</h3>
+                        <p class="text-sm text-stone-500 mb-6 h-12">การจัดการทางการเงินและภาษีอย่างเป็นระบบ ด้วยซอฟต์แวร์มาตรฐานสากล</p>
+                        <button onclick="openCourseDetail('account')" class="w-full border-2 border-[#BF953F] text-[#AA771C] font-bold py-2.5 rounded-xl hover:bg-[#BF953F] hover:text-white transition-all">ดูรายละเอียด</button>
+                    </div>
+                </div>
+                <!-- สาขา 3 -->
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden border border-stone-100 hover:shadow-2xl transition duration-500 transform hover:-translate-y-3">
+                    <div class="h-48 bg-stone-900 flex items-center justify-center relative">
+                        <div class="absolute inset-0 gold-gradient opacity-10"></div>
+                        <svg class="w-24 h-24 text-[#BF953F]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        </svg>
+                    </div>
+                    <div class="p-8 text-center">
+                        <h3 class="text-xl font-bold mb-3 text-stone-800">ช่างยนต์</h3>
+                        <p class="text-sm text-stone-500 mb-6 h-12">เน้นทักษะการซ่อมบำรุงขั้นสูงและเทคโนโลยียานยนต์ไฟฟ้าสมัยใหม่</p>
+                        <button onclick="openCourseDetail('auto')" class="w-full border-2 border-[#BF953F] text-[#AA771C] font-bold py-2.5 rounded-xl hover:bg-[#BF953F] hover:text-white transition-all">ดูรายละเอียด</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Modal สำหรับรายละเอียดสาขาวิชา -->
+    <div id="courseModal" class="fixed inset-0 z-[60] hidden overflow-y-auto bg-black/70 flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl w-full max-w-2xl shadow-2xl modal-enter overflow-hidden border border-[#BF953F]">
+            <div class="p-8 border-b border-stone-100 flex justify-between items-center bg-stone-900 text-white relative">
+                <div class="absolute inset-0 gold-gradient opacity-10"></div>
+                <h3 id="modalTitle" class="text-2xl font-bold relative z-10 text-[#FCF6BA]">ชื่อสาขาวิชา</h3>
+                <button onclick="closeCourseModal()" class="text-stone-400 hover:text-[#FCF6BA] transition relative z-10">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+            <div id="modalContent" class="p-10 space-y-6 text-stone-700">
+                <!-- เนื้อหาจะถูกเติมด้วย JavaScript -->
+            </div>
+            <div class="p-8 bg-stone-50 border-t border-stone-100 text-right">
+                <button onclick="closeCourseModal()" class="bg-stone-800 text-[#FCF6BA] px-8 py-3 rounded-2xl hover:bg-black transition-all shadow-lg font-bold">ปิดหน้าต่าง</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ส่วนท้ายของเว็บเพจ (Footer) -->
+    <footer class="bg-stone-900 text-stone-400 py-16 border-t-4 border-[#AA771C]">
+        <div class="container mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-12">
+            <div>
+                <h5 class="text-[#FCF6BA] font-bold text-xl mb-6 flex items-center">
+                    <span class="w-1 h-6 bg-[#BF953F] mr-3"></span>ติดต่อเรา
+                </h5>
+                <p class="text-sm leading-relaxed space-y-2">
+                    📍 123 ถนนเพลินจิต แขวงลุมพินี<br>
+                    เขตปทุมวัน กรุงเทพมหานคร 10330<br>
+                    📞 โทรศัพท์: 02-xxx-xxxx<br>
+                    📧 อีเมล: info@school.ac.th
+                </p>
+            </div>
+            <div>
+                <h5 class="text-[#FCF6BA] font-bold text-xl mb-6">ลิงก์ที่เป็นประโยชน์</h5>
+                <ul class="text-sm space-y-3">
+                    <li><a href="#" class="hover:text-[#BF953F] transition flex items-center">› ประกาศกระทรวงศึกษาธิการ</a></li>
+                    <li><a href="#" class="hover:text-[#BF953F] transition flex items-center">› สำนักงานคณะกรรมการการอาชีวศึกษา</a></li>
+                    <li><a href="#" class="hover:text-[#BF953F] transition flex items-center">› ระบบขึ้นทะเบียนนักศึกษาใหม่</a></li>
+                    <li><a href="#" class="hover:text-[#BF953F] transition flex items-center">› คู่มือนักศึกษา</a></li>
+                </ul>
+            </div>
+            <div>
+                <h5 class="text-[#FCF6BA] font-bold text-xl mb-6">Social Media</h5>
+                <div class="flex space-x-5 mb-8">
+                    <a href="#" class="bg-stone-800 p-3 rounded-xl hover:bg-[#BF953F] hover:text-white transition shadow-lg">
+                        <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3V2z"></path></svg>
+                    </a>
+                    <a href="#" class="bg-stone-800 p-3 rounded-xl hover:bg-[#AA771C] hover:text-white transition shadow-lg">
+                        <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"></path></svg>
+                    </a>
+                </div>
+                <div class="h-px bg-stone-800 w-full mb-6"></div>
+                <p class="text-[10px] uppercase tracking-widest text-stone-600 font-bold italic">© 2024 Education Technology College. Crafting Future Leaders.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ข้อมูลรายละเอียดสาขาวิชา
+        const courseData = {
+            'it': {
+                title: 'สาขาวิชาเทคโนโลยีสารสนเทศ',
+                content: `
+                    <div class="animate-fadeIn">
+                        <h4 class="font-bold text-stone-800 text-xl mb-3 flex items-center">🎯 วัตถุประสงค์หลักสูตร</h4>
+                        <p class="text-stone-600 mb-6 leading-relaxed border-l-4 border-[#BF953F] pl-4">มุ่งผลิตนักเทคโนโลยีที่สามารถออกแบบ พัฒนา และดูแลระบบสารสนเทศในระดับองค์กรได้อย่างมีประสิทธิภาพ พร้อมทักษะการแก้ปัญหาที่ซับซ้อนในโลกดิจิทัล</p>
+                        
+                        <h4 class="font-bold text-stone-800 text-xl mb-3">🛠️ ทักษะที่คุณจะได้รับ</h4>
+                        <div class="grid grid-cols-2 gap-4 text-sm text-stone-600 mb-6">
+                            <div class="flex items-center">✅ Full-stack Development</div>
+                            <div class="flex items-center">✅ Cyber Security Foundation</div>
+                            <div class="flex items-center">✅ Cloud Computing</div>
+                            <div class="flex items-center">✅ Data Analytics</div>
+                        </div>
+
+                        <h4 class="font-bold text-stone-800 text-xl mb-3">💼 อาชีพหลังจบการศึกษา</h4>
+                        <p class="text-stone-600 font-medium bg-stone-50 p-4 rounded-xl border border-stone-200 italic">"Software Engineer, Network Administrator, IT Consultant, Startup Founder"</p>
+                    </div>
+                `
+            },
+            'account': {
+                title: 'สาขาวิชาการบัญชี',
+                content: `
+                    <div class="animate-fadeIn">
+                        <h4 class="font-bold text-stone-800 text-xl mb-3 flex items-center">🎯 วัตถุประสงค์หลักสูตร</h4>
+                        <p class="text-stone-600 mb-6 leading-relaxed border-l-4 border-[#BF953F] pl-4">ปั้นนักบัญชีรุ่นใหม่ที่มีความเชี่ยวชาญทั้งภาคทฤษฎีและปฏิบัติ โดยใช้เทคโนโลยี AI และซอฟต์แวร์บัญชีระดับสากลมาช่วยในการวิเคราะห์ข้อมูลทางการเงิน</p>
+                        
+                        <h4 class="font-bold text-stone-800 text-xl mb-3">🛠️ รายวิชาเฉพาะทาง</h4>
+                        <div class="grid grid-cols-2 gap-4 text-sm text-stone-600 mb-6">
+                            <div class="flex items-center">✅ ภาษีอากรขั้นสูง</div>
+                            <div class="flex items-center">✅ การตรวจสอบภายใน</div>
+                            <div class="flex items-center">✅ บัญชีเพื่อการจัดการ</div>
+                            <div class="flex items-center">✅ กฎหมายธุรกิจ</div>
+                        </div>
+
+                        <h4 class="font-bold text-stone-800 text-xl mb-3">💼 อาชีพหลังจบการศึกษา</h4>
+                        <p class="text-stone-600 font-medium bg-stone-50 p-4 rounded-xl border border-stone-200 italic">"CPA (Certified Public Accountant), Tax Consultant, Financial Controller, Auditor"</p>
+                    </div>
+                `
+            },
+            'auto': {
+                title: 'สาขาวิชาช่างยนต์',
+                content: `
+                    <div class="animate-fadeIn">
+                        <h4 class="font-bold text-stone-800 text-xl mb-3 flex items-center">🎯 วัตถุประสงค์หลักสูตร</h4>
+                        <p class="text-stone-600 mb-6 leading-relaxed border-l-4 border-[#BF953F] pl-4">ยกระดับมาตรฐานช่างยนต์สู่สากล เน้นการซ่อมบำรุงรถยนต์สมัยใหม่ รถยนต์ Hybrid และนวัตกรรมรถยนต์ไฟฟ้า (EV) เพื่อก้าวทันอุตสาหกรรม 4.0</p>
+                        
+                        <h4 class="font-bold text-stone-800 text-xl mb-3">🛠️ การฝึกปฏิบัติจริง</h4>
+                        <div class="grid grid-cols-2 gap-4 text-sm text-stone-600 mb-6">
+                            <div class="flex items-center">✅ การวิเคราะห์ด้วยคอมพิวเตอร์</div>
+                            <div class="flex items-center">✅ ระบบไฮดรอลิกส์ยานยนต์</div>
+                            <div class="flex items-center">✅ เทคโนโลยีมอเตอร์ไฟฟ้า</div>
+                            <div class="flex items-center">✅ การบริหารศูนย์บริการ</div>
+                        </div>
+
+                        <h4 class="font-bold text-stone-800 text-xl mb-3">💼 อาชีพหลังจบการศึกษา</h4>
+                        <p class="text-stone-600 font-medium bg-stone-50 p-4 rounded-xl border border-stone-200 italic">"Automotive Technician, Service Advisor, Project Engineer, Workshop Manager"</p>
+                    </div>
+                `
+            }
+        };
+
+        function showPage(pageId) {
+            document.querySelectorAll('.page-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            document.getElementById(pageId).classList.add('active');
+            document.getElementById('link-' + pageId).classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        function openCourseDetail(courseKey) {
+            const data = courseData[courseKey];
+            if (data) {
+                document.getElementById('modalTitle').innerText = data.title;
+                document.getElementById('modalContent').innerHTML = data.content;
+                document.getElementById('courseModal').classList.remove('hidden');
+                document.body.style.overflow = 'hidden'; 
+            }
+        }
+
+        function closeCourseModal() {
+            document.getElementById('courseModal').classList.add('hidden');
+            document.body.style.overflow = 'auto'; 
+        }
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('courseModal');
+            if (event.target == modal) {
+                closeCourseModal();
+            }
+        }
+    </script>
+</body>
+</html>
